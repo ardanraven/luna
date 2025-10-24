@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grimório de Assinantes VIP - Bruxáxico</title>
+    
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Estilos Personalizados e do Caldeirão -->
+    <style>
+        /* Fontes Temáticas */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Fundo com vinheta escura */
+            background-color: #0a0a0a;
+            background-image: radial-gradient(ellipse at bottom, #1b1b1b 0%, #0a0a0a 100%);
+            overflow: auto !important;
+            min-height: 100vh;
+        }
+        h1, h2, h3, .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+        
+        /* Efeito de brilho dourado intenso */
+        .golden-glow-text {
+            text-shadow: 0 0 10px #ffd700, 0 0 20px rgba(255, 215, 0, 0.7);
+        }
+        
+        /* Borda metálica dourada */
+        .golden-metal-border {
+            border: 4px solid;
+            border-image-slice: 1;
+            border-image-source: linear-gradient(to right, #b8860b, #ffd700, #b8860b);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3), inset 0 0 10px rgba(255, 215, 0, 0.2);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1a1a1a; }
+        ::-webkit-scrollbar-thumb { background: #b8860b; border-radius: 4px; border: 1px solid #ffd700; }
+        ::-webkit-scrollbar-thumb:hover { background: #ffd700; }
+
+        /* --- Cena do Ritual (Caldeirão + Velas) --- */
+        .ritual-scene {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 250px;
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        .cauldron {
+            width: 180px;
+            height: 160px;
+            background: #111;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            border: 6px solid #daa520; /* Dourado */
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 0 25px #ffd700, inset 0 0 10px #000;
+        }
+        .cauldron::before {
+            content: '';
+            position: absolute;
+            top: 5%; left: 5%; width: 90%; height: 90%;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            border: 4px solid #b8860b;
+        }
+        .cauldron-liquid {
+            position: absolute;
+            width: 90%; height: 60%;
+            background: #4b0082; /* Roxo índigo */
+            border-radius: 0 0 90px 90px;
+            bottom: 25%; left: 5%;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px #20003a;
+        }
+        .bubble {
+            position: absolute;
+            background: #ff00ff; /* Magenta */
+            border-radius: 50%;
+            bottom: -20px;
+            opacity: 0;
+            animation: rise 4s infinite ease-in;
+            box-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff;
+        }
+        .bubble:nth-child(1) { width: 10px; height: 10px; left: 10%; animation-duration: 3s; animation-delay: 0.5s; }
+        .bubble:nth-child(2) { width: 20px; height: 20px; left: 40%; animation-duration: 2s; animation-delay: 1.5s; }
+        .bubble:nth-child(3) { width: 15px; height: 15px; left: 70%; animation-duration: 4s; animation-delay: 0s; }
+        .bubble:nth-child(4) { width: 12px; height: 12px; left: 85%; animation-duration: 2.5s; animation-delay: 2s; }
+        .bubble:nth-child(5) { width: 18px; height: 18px; left: 25%; animation-duration: 5s; animation-delay: 1s; }
+
+        @keyframes rise {
+            0% { bottom: -20px; opacity: 1; transform: scale(0.5); }
+            80% { opacity: 1; }
+            100% { bottom: 100%; opacity: 0; transform: scale(1.2); }
+        }
+
+        .candle {
+            width: 20px;
+            height: 60px;
+            background: linear-gradient(to top, #333, #111);
+            position: absolute;
+            bottom: 0;
+            border-radius: 5px 5px 0 0;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        .candle.left { left: 20px; }
+        .candle.right { right: 20px; }
+        .flame {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 25px;
+            background: #ffd700;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 1.5s infinite alternate;
+            box-shadow: 0 0 10px #ffd700, 0 0 20px #ffc400, 0 0 30px #ff8c00;
+        }
+        .flame::before {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 16px;
+            background: #ff8c00;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            top: 5px;
+            left: 3px;
+        }
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1.0); opacity: 1; }
+            50% { transform: translateX(-50%) scale(1.1); opacity: 0.8; }
+        }
+        /* --- Fim da Cena do Ritual --- */
+
+        /* --- CSS DO LOADER DO CALDEIRÃO (Adaptado) --- */
+        #full-page-loader {
+            /* Posição de Overlay */
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            
+            /* Fundo (igual ao modal) */
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(4px);
+            
+            /* Layout do .canva original */
+            display: flex; /* Alterado para flex */
+            align-items: center;
+            justify-content: center;
+        }
+        /* GARANTE que o loader esteja escondido se tiver a classe 'hidden' */
+        #full-page-loader.hidden {
+            display: none !important;
+        }
+
+
+        #full-page-loader .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        #full-page-loader .cauldronBody {
+            position: absolute;
+            top: 0px;
+            width: 75px;
+            height: 70px;
+            background: #222; /* Adaptado de dimgrey */
+            border-radius: 50px;
+            border: 1px solid #b8860b;
+        }
+
+        #full-page-loader .cauldronLid {
+            position: relative;
+            top: -5px;
+            width: 70px;
+            height: 35px;
+            border-radius: 50%;
+            border: solid #b8860b 1px; /* Adaptado de beige */
+            background-color: #222; /* Adaptado de dimgrey */
+            display: flex;
+            justify-content: center;
+        }
+
+        #full-page-loader .outerLid {
+            position: absolute;
+            border: solid #222 10px; /* Adaptado de dimgrey */
+            width: 70px;
+            height: 35px;
+            border-radius: 50%;
+            box-sizing: border-box;
+        }
+
+        #full-page-loader .innerLid {
+            position: absolute;
+            top: 14px;
+            width: 50px;
+            height: 15px;
+            background-color: #ff00ff; /* Adaptado de beige (cor mágica) */
+            border-radius: 50%;
+        }
+
+        #full-page-loader .cauldronLegs {
+            position: absolute;
+            top: 60px;
+            display: flex;
+            width: 55px;
+            justify-content: space-between;
+            border-top-color: #222;
+        }
+
+        #full-page-loader .leg {
+            height: 15px;
+            width: 10px;
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+            background-color: #222; /* Adaptado de dimgrey */
+        }
+
+        #full-page-loader #leg1 { transform: skew(-10deg); }
+        #full-page-loader #leg2 { transform: skew(10deg); }
+
+        #full-page-loader .ladle {
+            position: absolute;
+            top: -26px;
+            width: 5px;
+            height: 40px;
+            background-color: #222; /* Adaptado de dimgrey */
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+            border: solid 1px #b8860b; /* Adaptado de beige */
+            animation: rotateLadle 3s linear infinite;
+        }
+
+        #full-page-loader .bubbles {
+            position: absolute;
+            top: -80px;
+            width: 50px;
+            height: 100px;
+            display: flex;
+            align-items: end;
+            justify-content: center;
+        }
+
+        #full-page-loader .bubbleContainer {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: end;
+        }
+
+        #full-page-loader .bubbleBound {
+            position: absolute;
+            display: flex;
+            align-items: end;
+            box-sizing: border-box;
+        }
+
+        #full-page-loader #bubbleBound1 { width: 10px; height: 10px; left: 10px; }
+        #full-page-loader #bubbleBound2 { width: 20px; height: 20px; left: 20px; }
+        #full-page-loader #bubbleBound3 { width: 15px; height: 15px; left: 30px; }
+
+        #full-page-loader .bubble {
+            border-radius: 50%;
+            border: solid 2px #ff00ff; /* Adaptado de beige (cor mágica) */
+            box-sizing: border-box;
+        }
+
+        #full-page-loader .opaqueBackground {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #ff00ff; /* Adaptado de beige (cor mágica) */
+            opacity: 0.5;
+        }
+
+        #full-page-loader #bubble1 { animation: animateBubble ease-in-out 6s 2s infinite; }
+        #full-page-loader #bubble2 { animation: animateBubble ease-in-out 5s 1s infinite; }
+        #full-page-loader #bubble3 { animation: animateBubble ease-in-out 4s infinite; }
+
+        @keyframes animateBubble {
+            0% {
+                transform: scale(0);
+            }
+            15% {
+                width: 100%;
+                height: 100%;
+                border-color: #ff00ff; /* Adaptado de dimgrey */
+                transform: scale(1) translate(0, -5px);
+            }
+            95% {
+                width: 100%;
+                height: 100%;
+                border-color: #ff00ff; /* Adaptado de dimgrey */
+                transform: translate(0, -100px);
+            }
+            99% {
+                width: 100%;
+                height: 100%;
+                transform: translate(0, -100px) scale(1.2);
+            }
+            100% {
+                width: 100%;
+                height: 100%;
+                transform: translate(0, -100px) scale(0);
+            }
+        }
+
+        @keyframes rotateLadle {
+            0% {
+                transform: translate(20px, 2px) rotate(15deg);
+            }
+            25% {
+                transform: translate(0, -1px) rotate(0);
+            }
+            50% {
+                transform: translate(-20px, 2px) rotate(-15deg);
+            }
+            75% {
+                transform: translate(0, 5px) rotate(0);
+            }
+            100% {
+                transform: translate(20px, 2px) rotate(15deg);
+            }
+        }
+        /* --- Fim do CSS do Loader --- */
+
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+    <!-- Container Principal -->
+    <div class="container mx-auto max-w-4xl p-4 sm:p-6 lg:p-8">
+
+        <!-- Título Principal -->
+        <h1 class="text-4xl sm:text-5xl font-cinzel font-bold text-white golden-glow-text text-center leading-tight mb-12">
+            Grimório de Assinantes VIP
+        </h1>
+
+        <!-- Conteúdo Empilhado Verticalmente -->
+        <div class="flex flex-col gap-10">
+            
+            <!-- Painel da Arte (Cena do Ritual) -->
+            <div class="bg-black/30 p-6 rounded-xl golden-metal-border flex flex-col items-center">
+                <h2 class="text-3xl font-cinzel font-bold text-yellow-400 mb-4 golden-glow-text text-center">
+                    Registro de Mensalidades
+                </h2>
+                
+                <!-- Arte do Caldeirão e Velas -->
+                <div class="ritual-scene">
+                    <div class="candle left"><div class="flame"></div></div>
+                    <div class="cauldron">
+                        <div class="cauldron-liquid">
+                            <div class="bubble"></div>
+                            <div class="bubble"></div>
+                            <div class="bubble"></div>
+                            <div class="bubble"></div>
+                            <div class="bubble"></div>
+                        </div>
+                    </div>
+                    <div class="candle right"><div class="flame"></div></div>
+                </div>
+                <p class="text-center text-yellow-200 opacity-80 italic mt-4 font-cinzel">
+                    "Onde há magia, há mistério. Onde há mistério, há poder."
+                </p>
+            </div>
+
+            <!-- Painel de Dados (Grimório) -->
+            <div class="bg-black/30 p-6 rounded-xl golden-metal-border">
+                
+                <!-- Formulário de Inscrição -->
+                <form id="add-subscriber-form" class="mb-8 p-6 bg-gray-900/50 rounded-lg border border-yellow-800/50">
+                    <h2 class="text-2xl font-cinzel font-bold text-yellow-400 mb-5 golden-glow-text">Inscrição de Novo Iniciado</h2>
+                    <div class="flex flex-col sm:flex-row gap-5">
+                        
+                        <!-- Campo Nome -->
+                        <div class="flex-grow">
+                            <label for="sub-name" class="block text-sm font-medium text-yellow-300 mb-1 font-cinzel">Nome</label>
+                            <input type="text" id="sub-name" placeholder="Nome completo" required
+                                   class="w-full p-3 bg-gray-800 text-gray-100 border border-yellow-700 rounded-md shadow-inner 
+                                          focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 placeholder-gray-500">
+                        </div>
+                        
+                        <!-- Campo Data -->
+                        <div class="flex-shrink-0">
+                            <label for="sub-date" class="block text-sm font-medium text-yellow-300 mb-1 font-cinzel">Data da Matricula</label>
+                            <input type="date" id="sub-date" required
+                                   class="w-full p-3 bg-gray-800 text-gray-100 border border-yellow-700 rounded-md shadow-inner 
+                                          focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500">
+                        </div>
+                        
+                        <!-- Botão Adicionar -->
+                        <div class="flex-shrink-0 sm:self-end">
+                            <button type="submit"
+                                    class="w-full bg-gradient-to-r from-yellow-600 to-yellow-400 text-black px-6 py-3 rounded-md shadow-lg 
+                                           font-bold font-cinzel tracking-wider uppercase text-sm
+                                           hover:from-yellow-500 hover:to-yellow-300 focus:outline-none focus:ring-2 
+                                           focus:ring-yellow-400 focus:ring-offset-2 focus:ring-offset-gray-900 transition-all
+                                           shadow-[0_0_15px_rgba(255,215,0,0.5)] hover:shadow-[0_0_25px_rgba(255,215,0,0.8)]">
+                                Adicionar Aluno
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Cabeçalho da Lista -->
+                <div class="grid grid-cols-5 gap-4 px-5 py-3 bg-black/30 rounded-t-lg font-cinzel font-bold text-yellow-400 text-sm uppercase border-b-2 border-yellow-700">
+                    <div>Status</div>
+                    <div class="col-span-1">Nome</div>
+                    <div>Matricula</div>
+                    <div>Expira Em</div>
+                    <div class="text-right">Ações</div>
+                </div>
+
+                <!-- Lista de Assinantes -->
+                <div id="subscriber-list" class="divide-y divide-gray-800 bg-gray-900/50 rounded-b-lg">
+                    <div id="loading-state" class="p-6 text-center text-yellow-500 text-lg font-cinzel">
+                        Carregando os mistérios...
+                    </div>
+                    <!-- Assinantes serão inseridos aqui pelo JS -->
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Notificação -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-85 flex items-center justify-center p-4 hidden z-50 backdrop-blur-sm">
+        <div class="bg-gray-900 max-w-sm w-full p-6 rounded-lg shadow-xl golden-metal-border">
+            <h3 class="text-2xl font-cinzel font-medium text-yellow-400 mb-4 golden-glow-text" id="modal-title">Aviso Místico</h3>
+            <p class="text-sm text-gray-300 mb-6" id="modal-text">Mensagem de exemplo.</p>
+            <button id="modal-close-btn"
+                    class="w-full bg-gradient-to-r from-yellow-600 to-yellow-400 text-black px-4 py-2 rounded-md 
+                           font-bold font-cinzel tracking-wider uppercase text-sm
+                           hover:from-yellow-500 hover:to-yellow-300 focus:outline-none focus:ring-2 
+                           focus:ring-yellow-400 focus:ring-offset-2 focus:ring-offset-gray-900 transition-all
+                           shadow-[0_0_15px_rgba(255,215,0,0.5)] hover:shadow-[0_0_25px_rgba(255,215,0,0.8)]">
+                Fechar Portal
+            </button>
+        </div>
+    </div>
+
+    <!-- HTML DO LOADER (escondido por padrão) -->
+    <div id="full-page-loader" class="hidden"> <!-- Garante que comece escondido -->
+        <div class="container">
+            <div class="cauldronBody"></div>
+            <div class="cauldronLid">
+                <div class="innerLid"></div>
+                <div class="outerLid"></div>
+            </div>
+            <div class="ladle"></div>
+            <div class="bubbles">
+                <div class="bubbleContainer">
+                    <div class="bubbleBound" id="bubbleBound1">
+                        <div class="bubble" id="bubble1">
+                            <div class="opaqueBackground"></div>
+                        </div>
+                    </div>
+                    <div class="bubbleBound" id="bubbleBound2">
+                        <div class="bubble" id="bubble2">
+                            <div class="opaqueBackground"></div>
+                        </div>
+                    </div>
+                    <div class="bubbleBound" id="bubbleBound3">
+                        <div class="bubble" id="bubble3">
+                            <div class="opaqueBackground"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cauldronLegs">
+                <div class="leg" id="leg1"></div>
+                <div class="leg" id="leg2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts do Firebase e Lógica da Aplicação -->
+    <script type="module">
+        // Importa as funções do Firebase
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { 
+            getAuth, 
+            signInAnonymously, 
+            onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            collection, 
+            addDoc, 
+            onSnapshot, 
+            deleteDoc, 
+            doc, 
+            updateDoc,
+            setLogLevel
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Configuração do Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyC-X2k27mHXNX_lHT_PpoZV_L8fmCLixJc",
+            authDomain: "luna-98a4d.firebaseapp.com",
+            projectId: "luna-98a4d",
+            storageBucket: "luna-98a4d.firebasestorage.app",
+            messagingSenderId: "440685254727",
+            appId: "1:440685254727:web:9e125ff1628f717937f962",
+            measurementId: "G-1746J98RNG"
+        };
+
+        // Inicializa o Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        setLogLevel('Debug');
+
+        const vipCollectionRef = collection(db, "vips");
+
+        // Seletores do DOM
+        const addForm = document.getElementById('add-subscriber-form');
+        const nameInput = document.getElementById('sub-name');
+        const dateInput = document.getElementById('sub-date');
+        const subscriberListDiv = document.getElementById('subscriber-list');
+        //const loadingState = document.getElementById('loading-state'); // Removido
+        const modal = document.getElementById('modal');
+        const modalText = document.getElementById('modal-text');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const loader = document.getElementById('full-page-loader');
+
+        // --- Funções do Modal ---
+        function showModal(message) {
+            modalText.textContent = message;
+            modal.classList.remove('hidden');
+        }
+        function hideModal() {
+            modal.classList.add('hidden');
+        }
+        modalCloseBtn.addEventListener('click', hideModal);
+
+        // --- Funções do Loader ---
+        function showLoader() {
+            loader.classList.remove('hidden');
+        }
+        function hideLoader() {
+            loader.classList.add('hidden');
+        }
+
+        // --- Funções de Lógica ---
+        function calculateStatus(startDateStr) {
+            const startDate = new Date(startDateStr + 'T00:00:00'); 
+            const expiryDate = new Date(startDate);
+            expiryDate.setMonth(expiryDate.getMonth() + 1);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0); 
+            const isActive = today < expiryDate; 
+            return { isActive, expiryDate };
+        }
+        function formatDate(date) {
+            return date.toLocaleDateString('pt-BR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        }
+        function getTodayString() {
+            return new Date().toISOString().split('T')[0];
+        }
+
+        // --- Funções do Firestore (COM LÓGICA 'Promise.all' ROBUSTA) ---
+
+        // Função auxiliar para o timer mínimo
+        function createMinTimer(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        async function renewSubscription(id) {
+            showLoader();
+            
+            const operationPromise = updateDoc(doc(db, "vips", id), {
+                startDate: getTodayString()
+            });
+            const timerPromise = createMinTimer(3000); // 3 segundos
+
+            try {
+                // Espera AMBOS terminarem (operação E timer)
+                await Promise.all([operationPromise, timerPromise]);
+                
+                // Se chegamos aqui, AMBOS terminaram com sucesso
+                showModal("O Juramento Místico foi renovado com sucesso!");
+
+            } catch (error) {
+                // Se a 'operationPromise' falhar, o Promise.all falha
+                console.error("Erro ao renovar:", error);
+                showModal("Falha no ritual de renovação. Tente novamente.");
+                
+            } finally {
+                // GARANTE que o loader feche
+                hideLoader();
+            }
+        }
+
+        async function deleteSubscription(id) {
+            showLoader();
+
+            const operationPromise = deleteDoc(doc(db, "vips", id));
+            const timerPromise = createMinTimer(3000); // 3 segundos
+
+            try {
+                await Promise.all([operationPromise, timerPromise]);
+                
+                showModal("O Iniciado foi desvinculado do Círculo.");
+
+            } catch (error) {
+                console.error("Erro ao desmatricular:", error);
+                showModal("Não foi possível desfazer o vínculo do Iniciado.");
+            } finally {
+                hideLoader();
+            }
+        }
+
+        async function handleAddSubscriber(e) {
+            e.preventDefault();
+
+            const name = nameInput.value.trim();
+            const date = dateInput.value;
+
+            // 1. Validação ANTES de mostrar o loader
+            if (!name || !date) {
+                showModal("Por favor, preencha o Nome Místico e a Data do Juramento.");
+                return; // Sai da função
+            }
+            
+            // 2. Se a validação passou, MOSTRA o loader
+            showLoader();
+
+            const operationPromise = addDoc(vipCollectionRef, {
+                name: name,
+                startDate: date
+            });
+            const timerPromise = createMinTimer(3000); // 3 segundos
+
+            try {
+                // 3. Espera AMBOS terminarem
+                await Promise.all([operationPromise, timerPromise]);
+
+                addForm.reset();
+                dateInput.value = getTodayString();
+                showModal("Novo Iniciado adicionado ao Grimório com sucesso!");
+
+            } catch (error) {
+                console.error("Erro ao adicionar assinante:", error);
+                showModal("Erro ao adicionar novo Iniciado.");
+            } finally {
+                hideLoader();
+            }
+        }
+
+        function renderSubscriberList(snapshot) {
+             // Remove o estado de carregamento inicial, se existir
+            const initialLoadingState = document.getElementById('loading-state');
+            if (initialLoadingState) {
+                initialLoadingState.remove();
+            }
+
+            // Limpa a lista atual APÓS remover o loading inicial
+            subscriberListDiv.innerHTML = ''; 
+            
+            if (snapshot.empty) {
+                const p = document.createElement('p');
+                p.textContent = 'Nenhum Iniciado encontrado neste Círculo.';
+                p.className = 'p-6 text-center text-yellow-500 text-lg font-cinzel';
+                subscriberListDiv.appendChild(p);
+                return;
+            }
+            
+            snapshot.docs.forEach(doc => {
+                const sub = doc.data();
+                const subId = doc.id;
+                
+                const { isActive, expiryDate } = calculateStatus(sub.startDate);
+                
+                const formattedStartDate = formatDate(new Date(sub.startDate + 'T00:00:00'));
+                const formattedExpiryDate = formatDate(expiryDate);
+
+                const row = document.createElement('div');
+                row.className = "grid grid-cols-5 gap-4 px-5 py-4 items-center border-b border-gray-800 last:border-b-0 hover:bg-gray-800/50 transition-colors";
+                row.innerHTML = `
+                    <div class="flex items-center">
+                        <span class="w-4 h-4 rounded-full ${isActive ? 'bg-emerald-400' : 'bg-red-500'} shadow-[0_0_8px_rgba(${isActive ? '52,211,153' : '239,68,68'},0.7)]" 
+                              title="${isActive ? 'Ativo' : 'Expirado'}"></span>
+                        <span class="ml-2 text-sm font-medium ${isActive ? 'text-emerald-400' : 'text-red-500'}">
+                            ${isActive ? 'Ativo' : 'Expirado'}
+                        </span>
+                    </div>
+                    <div class="col-span-1 text-gray-100 font-medium">${sub.name}</div>
+                    <div class="text-gray-300 text-sm">${formattedStartDate}</div>
+                    <div class="text-gray-300 text-sm">${formattedExpiryDate}</div>
+                    <div class="text-right space-x-2">
+                        <button data-action="renew" data-id="${subId}"
+                                class="bg-gradient-to-r from-yellow-700 to-yellow-900 text-white px-3 py-1 rounded-md text-xs font-medium 
+                                       border border-yellow-900/50 hover:from-yellow-600 hover:to-yellow-800 transition-all shadow-md">
+                            Renovar
+                        </button>
+                        <button data-action="delete" data-id="${subId}"
+                                class="bg-gradient-to-r from-red-700 to-red-900 text-white px-3 py-1 rounded-md text-xs font-medium 
+                                       border border-red-900/50 hover:from-red-600 hover:to-red-800 transition-all shadow-md">
+                            Desvincular
+                        </button>
+                    </div>
+                `;
+                subscriberListDiv.appendChild(row);
+            });
+        }
+
+        // --- Função Principal ---
+        function main() {
+            // Garante que o loader esteja escondido ao iniciar
+            hideLoader(); 
+
+            dateInput.value = getTodayString();
+            addForm.addEventListener('submit', handleAddSubscriber);
+            
+            subscriberListDiv.addEventListener('click', (e) => {
+                const action = e.target.dataset.action;
+                const id = e.target.dataset.id;
+                if (!action || !id) return;
+                if (action === 'renew') {
+                    renewSubscription(id);
+                } else if (action === 'delete') {
+                    deleteSubscription(id);
+                }
+            });
+
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    onSnapshot(vipCollectionRef, renderSubscriberList, (error) => {
+                        console.error("Erro ao buscar dados:", error);
+                        showModal("Erro ao carregar os mistérios. Verifique as runas (console).");
+                        const el = document.getElementById('loading-state');
+                        if(el) el.textContent = 'Erro ao carregar os mistérios.';
+                    });
+                } else {
+                    signInAnonymously(auth).catch((error) => {
+                        console.error("Erro no login anônimo:", error);
+                        showModal("Erro de autenticação mística. Verifique as regras do seu Grimório (Firebase).");
+                         const el = document.getElementById('loading-state');
+                         if(el) el.textContent = 'Erro de autenticação.';
+                    });
+                }
+            });
+        }
+        main();
+    </script>
+</body>
+</html>
+
